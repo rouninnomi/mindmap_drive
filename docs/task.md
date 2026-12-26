@@ -84,6 +84,7 @@
   - [x] `vite.config.ts`: `GITHUB_PAGES`環境変数が立っている時のみ`base: '/mindmap_drive/'`を設定(プロジェクトページ配信のパス対応)
   - 公開URL: `https://rouninnomi.github.io/mindmap_drive/`
   - [x] Google Cloud ConsoleのOAuthクライアントIDの承認済みJavaScript生成元に上記オリジンを追加済み
+  - 注: 2026-09-20 にカスタムHTTPヘッダー（COOP）要件のため Cloudflare Pages へ移行済み。現行構成は `README.md` と `docs/status.md` を参照
 - [x] READMEの整備(セットアップ手順、Google Cloud設定手順、コマンド一覧、デプロイ手順)
 
 ## 進め方の原則

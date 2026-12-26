@@ -6,7 +6,7 @@
 
 ## 1. レイヤー構成
 
-`CLAUDE.md` で示した4層構成を採用する。依存の向きは常に外側→内側(presentation/infrastructure → application → domain)。domain/application は React・Google API・ブラウザAPIに一切依存しない。
+`AGENTS.md` で示した4層構成を採用する。依存の向きは常に外側→内側(presentation/infrastructure → application → domain)。domain/application は React・Google API・ブラウザAPIに一切依存しない。
 
 ```
 src/
@@ -79,7 +79,7 @@ function useMindMapEditor(mapId: MapId) {
 
 要件定義4.3節の注記のとおり、マップ編集画面はアウトライン(箇条書き)表示ではなく、ノード&エッジのキャンバス表示を採用する。
 
-- **描画ライブラリ**: `@xyflow/react`(React Flow)を採用。ノードのドラッグ、パン・ズーム、エッジ描画を自前実装せずに済み、個人開発で開発・運用コストを最小限に抑える方針(CLAUDE.md)に合う
+- **描画ライブラリ**: `@xyflow/react`(React Flow)を採用。ノードのドラッグ、パン・ズーム、エッジ描画を自前実装せずに済み、個人開発で開発・運用コストを最小限に抑える方針(AGENTS.md)に合う
 - **レイアウト方式**: `d3-hierarchy` の `tree()` レイアウトで、MindMap集約の木構造から毎回ノード座標を自動計算する(`src/presentation/canvasLayout.ts`)。ノードの座標はドメイン層・JSONスキーマのどちらにも保存しない。折りたたまれたノードの子孫はレイアウト計算・描画の対象から除外する
 - **ドラッグ&ドロップでの再親子付け**: ノードをドラッグして別のノードへドロップすると、React Flowの`onNodeDragStop`でドロップ位置と重なるノードを当たり判定し、`MindMapEditingService.moveNode(nodeId, newParentId)`を呼ぶ。有効な移動先が無ければ、次のレイアウト再計算で自動的に元の位置へスナップする(座標を保存しない設計の副次効果)
 - **ノードの中身**: 各ノードはReact Flowのカスタムノード(`src/presentation/components/MindMapCanvasNode.tsx`)として、テキスト入力欄・折りたたみトグル・添付画像インジケータを持つ箱として描画する。テキスト入力欄は通常の`<input>`要素とし、キーボードショートカット(要件定義4.3節)はこの入力欄の`onKeyDown`で処理する(アウトライン表示から変更なし)

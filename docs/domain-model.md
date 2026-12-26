@@ -8,7 +8,7 @@
 
 `docs/requirements.md` で定義した機能要件・非機能要件を、DDDの戦術的パターン(集約・エンティティ・値オブジェクト・リポジトリ・ドメインサービス)に落とし込む。ここではドメイン層の設計のみを扱い、Google Drive連携やReactの状態管理などの技術的詳細は `docs/architecture.md`(次フェーズ)で扱う。
 
-ドメイン層は Google Drive・React・ブラウザAPI に一切依存しない、純粋なロジックとして設計する(`CLAUDE.md` の方針どおり)。
+ドメイン層は Google Drive・React・ブラウザAPI に一切依存しない、純粋なロジックとして設計する(`AGENTS.md` の方針どおり)。
 
 ## 2. 集約(Aggregate)
 

@@ -10,7 +10,7 @@
 - [`@xyflow/react`](https://reactflow.dev/)(React Flow)によるノード&エッジのキャンバス描画
 - [`d3-hierarchy`](https://d3js.org/d3-hierarchy)によるツリーの自動レイアウト計算
 - Google Identity Services(GIS)によるOAuth認証 + Google Drive API(`drive.file`スコープ)
-- DDD(ドメイン駆動設計)のレイヤリング。詳細は [`CLAUDE.md`](./CLAUDE.md) と [`docs/`](./docs) を参照
+- DDD(ドメイン駆動設計)のレイヤリング。詳細は [`AGENTS.md`](./AGENTS.md) と [`docs/`](./docs) を参照
 - フロントエンドオンリー構成(専用バックエンドなし)。静的ホスティングで完結
 
 ## セットアップ
@@ -89,7 +89,7 @@ src/
 - [`docs/architecture.md`](./docs/architecture.md) — アーキテクチャ設計
 - [`docs/task.md`](./docs/task.md) — 実装タスク一覧・進捗
 
-プロジェクト全体の方針・現在のフェーズ状況は [`CLAUDE.md`](./CLAUDE.md) にまとめている。
+プロジェクト全体の方針は [`AGENTS.md`](./AGENTS.md)、現在のフェーズ状況は [`docs/status.md`](./docs/status.md) にまとめている。
 
 ## デプロイ(Cloudflare Pages)
 
